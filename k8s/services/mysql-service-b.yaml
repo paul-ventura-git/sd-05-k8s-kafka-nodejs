@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mysql-service-b
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mysql-service-b
+  template:
+    metadata:
+      labels:
+        app: mysql-service-b
+    spec:
+      containers:
+        - name: mysql-service-b
+          image: mysql-service-b:1.0.0
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: KAFKA_BROKERS
+              value: "kafka:9092"
+            - name: MYSQL_HOST
+              value: "mysql-b"
+            - name: MYSQL_USER
+              value: "root"
+            - name: MYSQL_PASSWORD
+              value: "password"
+            - name: MYSQL_DB
+              value: "orders_db"

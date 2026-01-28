@@ -1,0 +1,12 @@
+{
+  "name": "nodejs-microservices-backend",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Node.js microservices with Kafka, MySQL, PostgreSQL and Kubernetes",
+  "workspaces": [
+    "services/*"
+  ],
+  "scripts": {
+    "lint": "echo \"Add linting if needed\""
+  }
+}

@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS orders (
+  id BIGINT NOT NULL,
+  product VARCHAR(255) NOT NULL,
+  quantity INT NOT NULL,
+  created_at DATETIME NOT NULL,
+  PRIMARY KEY (id)
+);

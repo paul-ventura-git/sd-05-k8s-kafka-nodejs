@@ -1,0 +1,56 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mysql-a-pvc
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mysql-a
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mysql-a
+  template:
+    metadata:
+      labels:
+        app: mysql-a
+    spec:
+      containers:
+        - name: mysql
+          image: mysql:8.4
+          ports:
+            - containerPort: 3306
+          env:
+            - name: MYSQL_ROOT_PASSWORD
+              value: "password"
+            - name: MYSQL_DATABASE
+              value: "orders_db"
+          volumeMounts:
+            - name: mysql-a-storage
+              mountPath: /var/lib/mysql
+      volumes:
+        - name: mysql-a-storage
+          persistentVolumeClaim:
+            claimName: mysql-a-pvc
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysql-a
+spec:
+  type: ClusterIP
+  selector:
+    app: mysql-a
+  ports:
+    - port: 3306
+      targetPort: 3306
